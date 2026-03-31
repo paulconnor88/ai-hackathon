@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Hackathon - Simplyhealth Product Team</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sh-teal: #00C9A7;
+    --sh-teal-dark: #00A88A;
+    --sh-teal-light: #E6FAF5;
+    --sh-black: #1A1A1A;
+    --sh-dark: #2D2D2D;
+    --sh-grey: #6B6B6B;
+    --sh-grey-light: #9B9B9B;
+    --sh-border: rgba(0,0,0,0.06);
+    --sh-white: #FFFFFF;
+    --sh-bg: #FAFAFA;
+    --sh-orange: #F5A623;
+    --sh-purple: #7B61FF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--sh-white);
+    color: var(--sh-black);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    background: var(--sh-white);
+    padding: 48px 40px 56px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--sh-border);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--sh-teal), var(--sh-orange), var(--sh-purple), var(--sh-teal));
+  }
+
+  .hero-content { max-width: 840px; margin: 0 auto; }
+
+  .hero-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 40px; }
+
+  .hero-brand-icon {
+    width: 36px; height: 36px; background: var(--sh-teal); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: white; font-size: 18px; font-family: 'Inter', sans-serif;
+  }
+
+  .hero-brand-name { font-size: 16px; font-weight: 600; color: var(--sh-black); letter-spacing: -0.2px; }
+
+  .hero h1 { font-size: 52px; font-weight: 800; line-height: 1.05; margin-bottom: 20px; letter-spacing: -2px; }
+
+  .hero-what { font-size: 18px; color: var(--sh-grey); max-width: 580px; font-weight: 400; line-height: 1.7; }
+
+  .hero-meta { margin-top: 40px; display: flex; gap: 48px; flex-wrap: wrap; }
+  .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .hero-meta-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--sh-grey-light); }
+  .hero-meta-value { font-size: 15px; font-weight: 600; color: var(--sh-black); }
+  .hero-meta-sub { font-size: 13px; font-weight: 400; color: var(--sh-grey); }
+  .hero-meta-note { font-size: 12px; font-weight: 400; color: var(--sh-grey-light); font-style: italic; }
+
+  .container { max-width: 840px; margin: 0 auto; padding: 0 40px; }
+
+  .section-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--sh-teal-dark); margin-bottom: 20px; }
+
+  .team-section { padding: 48px 0; border-bottom: 1px solid var(--sh-border); }
+  .team-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .team-pill { background: var(--sh-bg); border: 1px solid var(--sh-border); border-radius: 100px; padding: 8px 18px; font-size: 14px; font-weight: 500; color: var(--sh-dark); }
+  .pill-note { color: var(--sh-grey-light); font-weight: 400; font-size: 12px; }
+
+  .outcomes { padding: 48px 0; border-bottom: 1px solid var(--sh-border); }
+  .outcome-stack { display: flex; flex-direction: column; gap: 12px; }
+  .outcome-card { display: flex; align-items: flex-start; gap: 16px; background: var(--sh-bg); border: 1px solid var(--sh-border); border-radius: 14px; padding: 22px 24px; }
+  .outcome-number { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; color: var(--sh-teal); background: var(--sh-teal-light); width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .outcome-text { font-size: 15px; color: var(--sh-dark); line-height: 1.5; padding-top: 5px; }
+  .outcome-text strong { font-weight: 700; }
+
+  .day-section { padding: 52px 0; }
+  .day-header { margin-bottom: 6px; }
+  .day-title { font-size: 36px; font-weight: 800; color: var(--sh-black); letter-spacing: -1.2px; }
+  .day-title span { font-weight: 300; color: var(--sh-grey); }
+  .day-location { font-size: 14px; color: var(--sh-grey); margin-bottom: 32px; font-weight: 400; }
+  .day-location a { color: var(--sh-teal-dark); text-decoration: none; font-weight: 500; border-bottom: 1px solid rgba(0, 169, 138, 0.25); }
+  .day-location a:hover { border-bottom-color: var(--sh-teal-dark); }
+
+  .time-block { display: grid; grid-template-columns: 72px 1fr; gap: 16px; margin-bottom: 10px; }
+  .time-value { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--sh-grey-light); padding-top: 16px; text-align: right; }
+  .time-content { background: var(--sh-bg); border: 1px solid var(--sh-border); border-radius: 14px; padding: 16px 20px; transition: all 0.25s ease; }
+  .time-content:hover { background: var(--sh-teal-light); border-color: rgba(0, 201, 167, 0.2); transform: translateX(3px); }
+  .time-content.break { background: transparent; border: 1px dashed rgba(0,0,0,0.08); }
+  .time-content.break:hover { background: transparent; border-color: rgba(0,0,0,0.08); transform: none; }
+  .time-content.social { background: var(--sh-black); border-color: var(--sh-black); color: var(--sh-white); }
+  .time-content.social:hover { background: #252525; border-color: #252525; transform: translateX(3px); }
+  .time-title { font-size: 15px; font-weight: 600; margin-bottom: 2px; letter-spacing: -0.2px; }
+  .time-detail { font-size: 13px; color: var(--sh-grey); font-weight: 400; line-height: 1.6; }
+  .time-content:hover .time-detail { color: var(--sh-teal-dark); }
+  .time-content.social .time-detail { color: rgba(255,255,255,0.5); }
+  .time-content.social:hover .time-detail { color: rgba(255,255,255,0.7); }
+
+  .day-divider { height: 3px; background: linear-gradient(90deg, var(--sh-teal), var(--sh-orange), var(--sh-purple), var(--sh-teal)); border-radius: 2px; opacity: 0.4; }
+
+  .needs-section { padding: 52px 0; border-top: 1px solid var(--sh-border); }
+  .needs-row { display: flex; gap: 16px; }
+  .needs-card { flex: 1; background: var(--sh-bg); border: 1px solid var(--sh-border); border-radius: 14px; padding: 24px; }
+  .needs-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.2px; }
+  .needs-list { list-style: none; padding: 0; }
+  .needs-list li { font-size: 13px; color: var(--sh-grey); padding: 4px 0; font-weight: 400; }
+
+  /* Fun zone */
+  .fun-section {
+    padding: 40px 0 80px;
+    text-align: center;
+  }
+
+  .fun-step {
+    margin-bottom: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    max-height: 0;
+    overflow: hidden;
+  }
+
+  .fun-step.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    max-height: 300px;
+    margin-bottom: 24px;
+  }
+
+  .fun-step:first-child {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    max-height: 300px;
+    margin-bottom: 24px;
+  }
+
+  .confirm-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--sh-white);
+    border: 2px solid rgba(0,0,0,0.08);
+    border-radius: 100px;
+    padding: 18px 32px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+  }
+
+  .confirm-box:hover {
+    border-color: var(--sh-teal);
+    transform: scale(1.02);
+  }
+
+  .confirm-box.checked {
+    border-color: var(--sh-teal);
+    background: var(--sh-teal-light);
+  }
+
+  .confirm-box.checked:hover { transform: none; cursor: default; }
+
+  .checkbox-visual {
+    width: 26px; height: 26px; border: 2px solid #d0d0d0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s ease; flex-shrink: 0;
+  }
+
+  .confirm-box.checked .checkbox-visual { background: var(--sh-teal); border-color: var(--sh-teal); }
+
+  .checkbox-visual svg { opacity: 0; transform: scale(0); transition: all 0.3s ease; }
+  .confirm-box.checked .checkbox-visual svg { opacity: 1; transform: scale(1); }
+
+  .confirm-label { font-size: 15px; font-weight: 500; color: var(--sh-black); }
+  .confirm-label em { font-style: italic; }
+
+  .fun-response {
+    margin-top: 16px;
+    font-size: 22px;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    letter-spacing: -0.5px;
+  }
+
+  .fun-response.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .fun-response.mega {
+    font-size: 40px;
+    letter-spacing: -1px;
+    animation: megaPulse 0.6s ease;
+  }
+
+  @keyframes megaPulse {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .disclaimer-text {
+    max-width: 480px;
+    margin: 0 auto 16px;
+    font-size: 14px;
+    color: var(--sh-grey);
+    line-height: 1.6;
+  }
+
+  #confetti-canvas {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9999;
+  }
+
+  .footer { background: var(--sh-black); padding: 24px 40px; text-align: center; }
+  .footer-text { font-size: 12px; font-family: 'Space Mono', monospace; color: rgba(255,255,255,0.35); }
+  .footer-text span { color: var(--sh-teal); }
+
+  @media (max-width: 700px) {
+    .hero { padding: 36px 24px 44px; }
+    .hero h1 { font-size: 36px; letter-spacing: -1.2px; }
+    .container { padding: 0 24px; }
+    .needs-row { flex-direction: column; }
+    .day-title { font-size: 28px; }
+    .time-block { grid-template-columns: 52px 1fr; gap: 10px; }
+    .hero-meta { gap: 28px; }
+    .fun-response.mega { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-brand">
+      <div class="hero-brand-icon">S</div>
+      <span class="hero-brand-name">Simplyhealth</span>
+    </div>
+    <h1>AI Hackathon</h1>
+    <p class="hero-what">Two days to explore AI tooling, build prototypes, and figure out how AI changes how we work as a product team.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Day 1</span>
+        <span class="hero-meta-value">Thursday 3rd April</span>
+        <span class="hero-meta-sub">The Hoxton, Southwark</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Day 2</span>
+        <span class="hero-meta-value">Wednesday 8th April</span>
+        <span class="hero-meta-sub">Andover Office</span>
+        <span class="hero-meta-note">(option to move to Tuesday 7th so we're straight back into it)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="team-section">
+    <div class="section-label">Team</div>
+    <div class="team-list">
+      <div class="team-pill">Dan Bindon <span class="pill-note">(day 2 only)</span></div>
+      <div class="team-pill">Paul Connor</div>
+      <div class="team-pill">Hannah Day</div>
+      <div class="team-pill">Jordan Gunson</div>
+      <div class="team-pill">Hannah Lewis</div>
+      <div class="team-pill">Jonny Palmer</div>
+      <div class="team-pill">Hannah Taft</div>
+    </div>
+  </div>
+
+  <div class="outcomes">
+    <div class="section-label">What we want to walk away with</div>
+    <div class="outcome-stack">
+      <div class="outcome-card">
+        <div class="outcome-number">01</div>
+        <div class="outcome-text">Everyone is more comfortable <strong>building products using AI tooling</strong></div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number">02</div>
+        <div class="outcome-text">We've started <strong>doing work that wasn't possible before AI</strong></div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-number">03</div>
+        <div class="outcome-text">We've got <strong>practical next steps</strong> for integrating AI into our workflows and clear asks for the wider business</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-title">Day 1 <span>Explore & Pitch</span></div>
+    </div>
+    <p class="day-location"><a href="https://thehoxton.com/london/southwark/" target="_blank">The Hoxton, Southwark</a> - 40 Blackfriars Road, London, SE1 8PB</p>
+
+    <div class="timeline">
+      <div class="time-block">
+        <div class="time-value">9:30</div>
+        <div class="time-content">
+          <div class="time-title">Coffee & kickoff</div>
+          <div class="time-detail">Head to floor 12. We'll grab a coffee, sit round a table and talk about where AI is heading for product teams, why it matters for us, and what we want to get out of the two days.</div>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-value">10:30</div>
+        <div class="time-content">
+          <div class="time-title">Team demos - how are you using AI today?</div>
+          <div class="time-detail">We'll head into a meeting room and talk about how we're using AI today. Would like each of you to prepare a short demo. No judgement or wrong answers - would like us all to share our use cases to learn from each other.</div>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-value">11:15</div>
+        <div class="time-content">
+          <div class="time-title">Claude Pro & Claude Code demo</div>
+          <div class="time-detail">Paul demos Claude Code and we mess around with it as a group for a bit. See what's possible.</div>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-value">12:00</div>
+        <div class="time-content break">
+          <div class="time-title">Lunch</div>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-value">13:00</div>
+        <div class="time-content">
+          <div class="time-title">Pitch ideas, form teams, start scoping</div>
+          <div class="time-detail">Back up to floor 12, around the big table. Everyone pitches one real problem AI could help us solve. It doesn't need to be a fully formed idea. We then form teams of 2-3 and pick what we're going to build.</div>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-value">14:00</div>
+        <div class="time-content">
+          <div class="time-title">Build</div>
+          <div class="time-detail">Teams crack on. Paul will float between teams to unblock with Claude Code access.</div>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-value">17:00</div>
+        <div class="time-content">
+          <div class="time-title">Wrap day 1</div>
+          <div class="time-detail">Quick check-in on what we need for day 2.</div>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-value">17:15</div>
+        <div class="time-content social">
+          <div class="time-title">Drinks & dinner</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-divider"></div>
+
+  <!-- Day 2 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-title">Day 2 <span>Build & Show</span></div>
+    </div>
+    <p class="day-location">Andover Office</p>
+
+    <div class="timeline">
+      <div class="time-block">
+        <div class="time-value">10:00</div>
+        <div class="time-content">
+          <div class="time-title">Straight back into building</div>
+          <div class="time-detail">Teams pick up where they left off. Deep work time.</div>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-value">12:30</div>
+        <div class="time-content break">
+          <div class="time-title">Lunch</div>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-value">14:00</div>
+        <div class="time-content">
+          <div class="time-title">Demos</div>
+          <div class="time-detail">Each team shows what they built. 10 mins each: what's the problem, what did you build, what did you learn.</div>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-value">15:00</div>
+        <div class="time-content">
+          <div class="time-title">Retro - what did we learn?</div>
+          <div class="time-detail">What surprised us? What changes how we work? What do we want to take forward?</div>
+        </div>
+      </div>
+
+      <div class="time-block">
+        <div class="time-value">16:00</div>
+        <div class="time-content break">
+          <div class="time-title">That's a wrap 🎉</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="needs-section">
+    <div class="section-label">What you need</div>
+    <div class="needs-row">
+      <div class="needs-card">
+        <h3>🧳 Practical</h3>
+        <ul class="needs-list">
+          <li>Laptop and charger</li>
+          <li>Headphones for deep work</li>
+        </ul>
+      </div>
+      <div class="needs-card">
+        <h3>🧠 Prepare</h3>
+        <ul class="needs-list">
+          <li>Start thinking through problems AI could help us solve</li>
+          <li>Be ready to show how you use AI today</li>
+        </ul>
+      </div>
+      <div class="needs-card">
+        <h3>🔑 Access</h3>
+        <ul class="needs-list">
+          <li>Claude Pro licence - details to follow</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE FUN ZONE -->
+  <div class="fun-section">
+
+    <!-- Step 1: Read and ready -->
+    <div class="fun-step" id="step1">
+      <div class="confirm-box" id="box1" onclick="handleStep(1)">
+        <div class="checkbox-visual">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="confirm-label">I've read the above and I am ready to go</span>
+      </div>
+      <div class="fun-response" id="msg1" style="color: var(--sh-teal);">Great. 🎉</div>
+    </div>
+
+    <!-- Step 2: Disclaimer -->
+    <div class="fun-step" id="step2">
+      <div class="disclaimer-text">I understand that for this to work, the hackathon needs my fullest attention. I will therefore get out of all other meetings and stick my out of office on.</div>
+      <div class="confirm-box" id="box2" onclick="handleStep(2)">
+        <div class="checkbox-visual">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="confirm-label"><em>I solemnly swear I am up to no good</em></span>
+      </div>
+      <div class="fun-response" id="msg2" style="color: var(--sh-orange);">⚡ YAAAAAAS ⚡</div>
+    </div>
+
+    <!-- Step 3: The big finish -->
+    <div class="fun-step" id="step3">
+      <div class="confirm-box" id="box3" onclick="handleStep(3)">
+        <div class="checkbox-visual">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="confirm-label">I just like ticking buttons</span>
+      </div>
+      <div class="fun-response mega" id="msg3" style="color: var(--sh-purple);">You're awesome. See you Thursday. 🚀</div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-text"><span>Simplyhealth</span> Product Team - AI Hackathon 2026</div>
+</div>
+
+<script>
+  const completed = [false, false, false];
+
+  function handleStep(step) {
+    if (completed[step - 1]) return;
+    completed[step - 1] = true;
+
+    const box = document.getElementById('box' + step);
+    const msg = document.getElementById('msg' + step);
+
+    box.classList.add('checked');
+
+    setTimeout(() => {
+      msg.classList.add('visible');
+
+      if (step === 1) {
+        launchConfetti();
+        setTimeout(() => {
+          const s2 = document.getElementById('step2');
+          s2.classList.add('visible');
+          s2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 800);
+      }
+
+      if (step === 2) {
+        launchLightning();
+        setTimeout(() => {
+          const s3 = document.getElementById('step3');
+          s3.classList.add('visible');
+          s3.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 800);
+      }
+
+      if (step === 3) {
+        launchMegaExplosion();
+      }
+    }, 300);
+  }
+
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ['#00C9A7', '#00A88A', '#F5A623', '#7B61FF', '#FF6B6B', '#4ECDC4', '#FFD700', '#45B7D1', '#96E6A1'];
+    const particles = [];
+
+    for (let i = 0; i < 200; i++) {
+      particles.push({
+        x: canvas.width * 0.5 + (Math.random() - 0.5) * 300,
+        y: canvas.height * 0.5,
+        w: Math.random() * 10 + 4,
+        h: Math.random() * 6 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 14,
+        speedX: (Math.random() - 0.5) * 14,
+        speedY: -(Math.random() * 12 + 4),
+        gravity: 0.15 + Math.random() * 0.06,
+        wobble: Math.random() * 10,
+        wobbleSpeed: Math.random() * 0.08 + 0.02,
+        opacity: 1
+      });
+    }
+    animateParticles(ctx, canvas, particles, 180);
+  }
+
+  function launchLightning() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const bolts = [];
+    for (let i = 0; i < 100; i++) {
+      bolts.push({
+        x: Math.random() * canvas.width,
+        y: -40 - Math.random() * 700,
+        size: Math.random() * 28 + 18,
+        speedY: Math.random() * 6 + 3,
+        speedX: (Math.random() - 0.5) * 3,
+        rotation: (Math.random() - 0.5) * 0.3,
+        opacity: 1
+      });
+    }
+
+    let frame = 0;
+    const maxFrames = 160;
+
+    function animate() {
+      frame++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (frame > maxFrames - 40) {
+        const fade = (frame - (maxFrames - 40)) / 40;
+        bolts.forEach(b => b.opacity = Math.max(0, 1 - fade));
+      }
+
+      bolts.forEach(b => {
+        b.y += b.speedY;
+        b.x += b.speedX;
+        b.speedY += 0.1;
+
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rotation);
+        ctx.globalAlpha = b.opacity;
+        ctx.font = b.size + 'px serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('⚡', 0, 0);
+        ctx.restore();
+      });
+
+      if (frame < maxFrames) requestAnimationFrame(animate);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    animate();
+  }
+
+  function launchMegaExplosion() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ['#00C9A7', '#F5A623', '#7B61FF', '#FF6B6B', '#FFD700', '#4ECDC4', '#45B7D1', '#FFA07A', '#96E6A1', '#ff69b4', '#00ff88'];
+    const emojis = ['🚀', '⚡', '🔥', '✨', '💥', '🎉', '🎯', '💡', '🤖'];
+    const particles = [];
+
+    // Big confetti burst
+    for (let i = 0; i < 350; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 20 + 5;
+      const type = Math.random();
+      particles.push({
+        x: canvas.width * 0.5,
+        y: canvas.height * 0.5,
+        w: type > 0.7 ? Math.random() * 14 + 6 : Math.random() * 10 + 4,
+        h: type > 0.7 ? Math.random() * 5 + 2 : Math.random() * 7 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 20,
+        speedX: Math.cos(angle) * speed,
+        speedY: Math.sin(angle) * speed,
+        gravity: 0.12 + Math.random() * 0.08,
+        wobble: Math.random() * 10,
+        wobbleSpeed: Math.random() * 0.1 + 0.02,
+        opacity: 1,
+        isEmoji: type > 0.92,
+        emoji: emojis[Math.floor(Math.random() * emojis.length)],
+        emojiSize: Math.random() * 24 + 16,
+        type: type > 0.85 && type <= 0.92 ? 'circle' : 'rect'
+      });
+    }
+
+    let frame = 0;
+    const maxFrames = 280;
+
+    // Flash effect
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    function animate() {
+      frame++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // White flash fade
+      if (frame < 8) {
+        ctx.fillStyle = `rgba(255,255,255,${0.8 - frame * 0.1})`;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      if (frame > maxFrames - 80) {
+        const fade = (frame - (maxFrames - 80)) / 80;
+        particles.forEach(p => p.opacity = Math.max(0, 1 - fade));
+      }
+
+      particles.forEach(p => {
+        p.speedY += p.gravity;
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.wobble) * 1;
+        p.wobble += p.wobbleSpeed;
+        p.rotation += p.rotationSpeed;
+        p.speedX *= 0.988;
+        p.rotationSpeed *= 0.997;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.globalAlpha = p.opacity;
+
+        if (p.isEmoji) {
+          ctx.font = p.emojiSize + 'px serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(p.emoji, 0, 0);
+        } else {
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          if (p.type === 'circle') {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+        }
+
+        ctx.restore();
+      });
+
+      if (frame < maxFrames) requestAnimationFrame(animate);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    setTimeout(animate, 50);
+  }
+
+  function animateParticles(ctx, canvas, particles, maxFrames) {
+    let frame = 0;
+
+    function animate() {
+      frame++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (frame > maxFrames - 50) {
+        const fade = (frame - (maxFrames - 50)) / 50;
+        particles.forEach(p => p.opacity = Math.max(0, 1 - fade));
+      }
+
+      particles.forEach(p => {
+        p.speedY += p.gravity;
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.wobble) * 1.2;
+        p.wobble += p.wobbleSpeed;
+        p.rotation += p.rotationSpeed;
+        p.speedX *= 0.985;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.globalAlpha = p.opacity;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      if (frame < maxFrames) requestAnimationFrame(animate);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    animate();
+  }
+
+  window.addEventListener('resize', () => {
+    const c = document.getElementById('confetti-canvas');
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>
